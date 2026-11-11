@@ -1,0 +1,51 @@
+﻿<Application x:Class="TypeLearnDesktopApp.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:TypeLearnDesktopApp"
+             StartupUri="SignInWindow.xaml">
+
+    <Application.Resources>
+
+        <SolidColorBrush x:Key="PrimaryPurple"
+                     Color="#8250E8"/>
+
+        <SolidColorBrush x:Key="DarkPurple"
+                     Color="#6135C8"/>
+
+        <SolidColorBrush x:Key="LightLavender"
+                     Color="#F4F0FF"/>
+
+        <SolidColorBrush x:Key="TextDark"
+                     Color="#24213A"/>
+
+        <SolidColorBrush x:Key="TextMuted"
+                     Color="#85819A"/>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background"
+                Value="#F8F6FF"/>
+            <Setter Property="BorderBrush"
+                Value="#E5DDF8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment"
+                Value="Center"/>
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Background"
+                Value="{StaticResource PrimaryPurple}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+    </Application.Resources>
+  
+
+</Application>
