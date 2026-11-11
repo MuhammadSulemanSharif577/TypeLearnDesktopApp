@@ -2,11 +2,203 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="TypeLearn - Sign Up"
-        Height="700" Width="1050"
+        Height="700"
+        Width="1050"
         WindowStartupLocation="CenterScreen"
         Background="White"
         ResizeMode="NoResize">
 
+    <Window.Resources>
+
+        <!-- ROUNDED TEXTBOX STYLE -->
+        <Style x:Key="RoundedTextBoxStyle"
+               TargetType="TextBox">
+
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#24213A"/>
+            <Setter Property="Background" Value="#F8F6FF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#E5DDF8"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+
+                        <Border x:Name="TextBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="12">
+
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsKeyboardFocused"
+                                     Value="True">
+
+                                <Setter TargetName="TextBorder"
+                                        Property="BorderBrush"
+                                        Value="#8250E8"/>
+
+                                <Setter TargetName="TextBorder"
+                                        Property="BorderThickness"
+                                        Value="1.5"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled"
+                                     Value="False">
+
+                                <Setter TargetName="TextBorder"
+                                        Property="Opacity"
+                                        Value="0.5"/>
+
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+        <!-- ROUNDED PASSWORDBOX STYLE -->
+        <Style x:Key="RoundedPasswordBoxStyle"
+               TargetType="PasswordBox">
+
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="#F8F6FF"/>
+            <Setter Property="Foreground" Value="#24213A"/>
+            <Setter Property="BorderBrush" Value="#E5DDF8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+
+                        <Border x:Name="PasswordBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="12">
+
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsKeyboardFocused"
+                                     Value="True">
+
+                                <Setter TargetName="PasswordBorder"
+                                        Property="BorderBrush"
+                                        Value="#8250E8"/>
+
+                                <Setter TargetName="PasswordBorder"
+                                        Property="BorderThickness"
+                                        Value="1.5"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled"
+                                     Value="False">
+
+                                <Setter TargetName="PasswordBorder"
+                                        Property="Opacity"
+                                        Value="0.5"/>
+
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+        <!-- ROUNDED BUTTON STYLE -->
+        <Style x:Key="RoundedButtonStyle"
+               TargetType="Button">
+
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="Background" Value="#8250E8"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="12"
+                                Padding="10">
+
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#6D3BD0"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsPressed"
+                                     Value="True">
+
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#572BB5"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled"
+                                     Value="False">
+
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Opacity"
+                                        Value="0.5"/>
+
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+
+    <!-- MAIN WINDOW -->
     <Grid Background="White">
 
         <Border Width="900"
@@ -23,12 +215,14 @@
             </Border.Effect>
 
             <Grid>
+
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="42*"/>
                     <ColumnDefinition Width="58*"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- BRANDING -->
+
+                <!-- LEFT BRANDING SECTION -->
 
                 <Border Grid.Column="0"
                         Background="#F4F0FF"
@@ -36,6 +230,8 @@
 
                     <StackPanel VerticalAlignment="Center"
                                 HorizontalAlignment="Center">
+
+                        <!-- LOGO -->
 
                         <Border Width="85"
                                 Height="85"
@@ -50,6 +246,7 @@
                                        VerticalAlignment="Center"/>
                         </Border>
 
+
                         <TextBlock Text="TypeLearn"
                                    FontSize="32"
                                    FontWeight="Bold"
@@ -57,10 +254,12 @@
                                    Margin="0,20,0,5"
                                    HorizontalAlignment="Center"/>
 
+
                         <TextBlock Text="Learn While You Type"
                                    Foreground="#77718C"
                                    FontSize="15"
                                    HorizontalAlignment="Center"/>
+
 
                         <TextBlock Text="Practice typing.&#10;Learn from your study material."
                                    TextAlignment="Center"
@@ -68,67 +267,99 @@
                                    Margin="0,35,0,0"
                                    FontSize="14"
                                    LineHeight="25"/>
+
                     </StackPanel>
+
                 </Border>
 
-                <!-- SIGNUP FORM -->
+
+                <!-- RIGHT SIGNUP FORM -->
 
                 <StackPanel Grid.Column="1"
                             VerticalAlignment="Center"
                             Margin="60,20,60,20">
+
+                    <!-- HEADING -->
 
                     <TextBlock Text="Create Account"
                                FontSize="30"
                                FontWeight="Bold"
                                Foreground="#24213A"/>
 
+
                     <TextBlock Text="Create your account to get started."
                                Foreground="#85819A"
                                Margin="0,8,0,20"/>
 
+
+                    <!-- FULL NAME -->
+
                     <TextBlock Text="Full Name"
                                FontWeight="SemiBold"
+                               Foreground="#37334B"
                                Margin="0,0,0,6"/>
 
+
                     <TextBox x:Name="NameBox"
+                             Style="{StaticResource RoundedTextBoxStyle}"
                              Margin="0,0,0,13"/>
+
+
+                    <!-- EMAIL -->
 
                     <TextBlock Text="Email Address"
                                FontWeight="SemiBold"
+                               Foreground="#37334B"
                                Margin="0,0,0,6"/>
 
+
                     <TextBox x:Name="EmailBox"
+                             Style="{StaticResource RoundedTextBoxStyle}"
                              Margin="0,0,0,13"/>
+
+
+                    <!-- PASSWORD -->
 
                     <TextBlock Text="Password"
                                FontWeight="SemiBold"
+                               Foreground="#37334B"
                                Margin="0,0,0,6"/>
 
+
                     <PasswordBox x:Name="PasswordBox"
-                                 Height="46"
-                                 Padding="12"
-                                 Background="#F8F6FF"
-                                 BorderBrush="#E5DDF8"
+                                 Style="{StaticResource RoundedPasswordBoxStyle}"
                                  Margin="0,0,0,13"/>
+
+
+                    <!-- CONFIRM PASSWORD -->
 
                     <TextBlock Text="Confirm Password"
                                FontWeight="SemiBold"
+                               Foreground="#37334B"
                                Margin="0,0,0,6"/>
 
+
                     <PasswordBox x:Name="ConfirmPasswordBox"
-                                 Height="46"
-                                 Padding="12"
-                                 Background="#F8F6FF"
-                                 BorderBrush="#E5DDF8"
+                                 Style="{StaticResource RoundedPasswordBoxStyle}"
                                  Margin="0,0,0,18"/>
 
+
+                    <!-- CREATE ACCOUNT BUTTON -->
+
                     <Button Content="Create Account"
+                            Style="{StaticResource RoundedButtonStyle}"
                             Click="SignUp_Click"/>
+
+
+                    <!-- ERROR / SUCCESS MESSAGE -->
 
                     <TextBlock x:Name="MessageText"
                                Foreground="Red"
                                Margin="0,8,0,0"
                                TextWrapping="Wrap"/>
+
+
+                    <!-- SIGN IN LINK -->
 
                     <StackPanel Orientation="Horizontal"
                                 HorizontalAlignment="Center"
@@ -137,15 +368,21 @@
                         <TextBlock Text="Already have an account?"
                                    Foreground="#85819A"/>
 
+
                         <TextBlock Text=" Sign In"
                                    Foreground="#8250E8"
                                    FontWeight="Bold"
                                    Cursor="Hand"
                                    MouseDown="OpenSignIn_Click"/>
+
                     </StackPanel>
 
                 </StackPanel>
+
             </Grid>
+
         </Border>
+
     </Grid>
+
 </Window>
