@@ -1,0 +1,105 @@
+﻿<UserControl x:Class="TypeLearnDesktopApp.Views.PassageSelectionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  Background="#FAF9FF">
+
+        <StackPanel Margin="35">
+
+            <TextBlock Text="Document Workspace"
+                       FontSize="14"
+                       Foreground="#85819A"/>
+
+            <TextBlock Text="Select Your Practice Passage"
+                       FontSize="29"
+                       FontWeight="Bold"
+                       Foreground="#29223A"
+                       Margin="0,8,0,5"/>
+
+            <TextBlock Text="Highlight the text you want to use for typing practice."
+                       FontSize="14"
+                       Foreground="#817A90"
+                       Margin="0,0,0,25"/>
+
+            <Border Background="White"
+                    CornerRadius="16"
+                    Padding="25"
+                    Margin="0,0,0,20">
+
+                <StackPanel>
+
+                    <TextBlock Text="Document Content"
+                               FontSize="19"
+                               FontWeight="SemiBold"
+                               Foreground="#342B47"/>
+
+                    <TextBlock Text="Select any portion of the text below."
+                               FontSize="13"
+                               Foreground="#898195"
+                               Margin="0,6,0,15"/>
+
+                    <TextBox x:Name="PreviewTextBox"
+                             Text="{Binding DocumentText}"
+                             SelectionChanged="PreviewTextBox_SelectionChanged"
+                             IsReadOnly="True"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"
+                             Height="300"
+                             Padding="15"
+                             FontSize="14"
+                             Background="#FAF8FF"
+                             Foreground="#342B47"
+                             BorderBrush="#E5DDF8"
+                             BorderThickness="1"/>
+
+                </StackPanel>
+            </Border>
+
+            <Border Background="White"
+                    CornerRadius="16"
+                    Padding="25">
+
+                <StackPanel>
+
+                    <TextBlock Text="Selected Passage"
+                               FontSize="19"
+                               FontWeight="SemiBold"
+                               Foreground="#342B47"/>
+
+                    <TextBox Text="{Binding SelectedPassage}"
+                             IsReadOnly="True"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             Height="130"
+                             Padding="15"
+                             Margin="0,15,0,10"
+                             Background="#FAF8FF"
+                             Foreground="#342B47"
+                             BorderBrush="#E5DDF8"/>
+
+                    <TextBlock Text="{Binding SelectedCharacterCount,
+                                      StringFormat='Characters: {0}'}"
+                               Foreground="#7040C8"
+                               Margin="0,0,0,15"/>
+
+                    <TextBlock Text="{Binding StatusMessage}"
+                               Foreground="#7040C8"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,15"/>
+
+                    <Button Content="Confirm Passage"
+                            Command="{Binding ConfirmSelectionCommand}"
+                            Background="#8250E8"
+                            Foreground="White"
+                            Padding="20,12"
+                            HorizontalAlignment="Right"
+                            BorderThickness="0"/>
+
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

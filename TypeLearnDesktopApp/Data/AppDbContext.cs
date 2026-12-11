@@ -1,9 +1,9 @@
 ﻿
 using Microsoft.EntityFrameworkCore;
 using System.Configuration;
-using TypeLearn.Models;
+using TypeLearnDesktopApp.Models;
 
-namespace TypeLearn.Data
+namespace TypeLearnDesktopApp.Data
 {
     public class AppDbContext : DbContext
     {

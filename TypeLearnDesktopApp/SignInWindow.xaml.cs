@@ -1,9 +1,9 @@
 ﻿
 using System;
 using System.Windows;
-using TypeLearn.Services;
+using TypeLearnDesktopApp.Services;
 
-namespace TypeLearn
+namespace TypeLearnDesktopApp
 {
     public partial class SignInWindow : Window
     {

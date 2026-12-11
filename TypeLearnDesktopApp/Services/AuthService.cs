@@ -4,10 +4,10 @@ using System;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
-using TypeLearn.Data;
-using TypeLearn.Models;
+using TypeLearnDesktopApp.Data;
+using TypeLearnDesktopApp.Models;
 
-namespace TypeLearn.Services
+namespace TypeLearnDesktopApp.Services
 {
     public class AuthService
     {

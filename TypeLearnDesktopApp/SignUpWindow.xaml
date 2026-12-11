@@ -1,4 +1,4 @@
-﻿<Window x:Class="TypeLearn.SignUpWindow"
+﻿<Window x:Class="TypeLearnDesktopApp.SignUpWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="TypeLearn - Sign Up"
@@ -6,7 +6,10 @@
         Width="1050"
         WindowStartupLocation="CenterScreen"
         Background="White"
-        ResizeMode="NoResize">
+        ResizeMode="NoResize"
+         WindowState="Maximized"
+        WindowStyle="SingleBorderWindow"
+        >
 
     <Window.Resources>
 
