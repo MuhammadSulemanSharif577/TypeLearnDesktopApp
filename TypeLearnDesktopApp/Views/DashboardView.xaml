@@ -2,12 +2,74 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <UserControl.Resources>
+
+        <!-- Rounded Dashboard Button Style -->
+        <Style x:Key="DashboardButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#8250E8"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="10"
+                                Padding="{TemplateBinding Padding}">
+
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#6F3DD1"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#572BAF"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Opacity"
+                                        Value="0.5"/>
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </UserControl.Resources>
+
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+
         <StackPanel Margin="35">
 
-            <TextBlock Text="Home Dashboard"
-                       FontSize="14"
-                       Foreground="#85819A"/>
+            <!-- Page Heading -->
+
+            <TextBlock Text="HOME DASHBOARD"
+                       FontSize="12"
+                       FontWeight="SemiBold"
+                       Foreground="#918AA5"/>
 
             <TextBlock Text="Welcome to TypeLearn!"
                        FontSize="30"
@@ -20,139 +82,290 @@
                        FontSize="14"
                        Margin="0,0,0,25"/>
 
+
             <!-- Welcome Banner -->
 
             <Border Background="#EEE7FF"
                     CornerRadius="18"
-                    Padding="25"
-                    Margin="0,0,0,25">
+                    Padding="28"
+                    Margin="0,0,0,28">
 
-                <StackPanel>
-                    <TextBlock Text="Learn While You Type"
-                               FontSize="25"
-                               FontWeight="Bold"
-                               Foreground="#6135C8"/>
+                <Grid>
 
-                    <TextBlock Text="Practice typing with ready-made passages or your own documents."
-                               Foreground="#635C78"
-                               FontSize="14"
-                               Margin="0,10,0,0"/>
-                </StackPanel>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel VerticalAlignment="Center">
+
+                        <TextBlock Text="Learn While You Type"
+                                   FontSize="25"
+                                   FontWeight="Bold"
+                                   Foreground="#6135C8"/>
+
+                        <TextBlock Text="Build your typing speed and accuracy through meaningful practice."
+                                   Foreground="#635C78"
+                                   FontSize="14"
+                                   TextWrapping="Wrap"
+                                   Margin="0,10,0,0"
+                                   MaxWidth="550"/>
+
+                    </StackPanel>
+
+                    <Border Grid.Column="1"
+                            Background="#E1D5FF"
+                            CornerRadius="16"
+                            Width="75"
+                            Height="75"
+                            Margin="15,0,5,0"
+                            VerticalAlignment="Center">
+
+                        <TextBlock Text="⌨"
+                                   FontSize="38"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Foreground="#7545D3"/>
+
+                    </Border>
+
+                </Grid>
+
             </Border>
+
+
+            <!-- Feature Section Heading -->
+
+            <TextBlock Text="GET STARTED"
+                       FontSize="12"
+                       FontWeight="SemiBold"
+                       Foreground="#918AA5"
+                       Margin="0,0,0,15"/>
+
 
             <!-- Feature Cards -->
 
             <Grid>
+
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- Practice Library -->
+
+                <!-- Practice Library Card -->
 
                 <Border Grid.Column="0"
-                        Background="#F2EDFF"
+                        Background="#F5F1FF"
+                        BorderBrush="#E9E0FF"
+                        BorderThickness="1"
                         CornerRadius="18"
                         Padding="25"
                         Margin="0,0,10,0">
 
                     <StackPanel>
 
-                        <TextBlock Text="📚"
-                                   FontSize="35"/>
+                        <Border Background="#E9DFFF"
+                                CornerRadius="12"
+                                Width="55"
+                                Height="55"
+                                HorizontalAlignment="Left">
+
+                            <TextBlock Text="📚"
+                                       FontSize="27"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+
+                        </Border>
 
                         <TextBlock Text="Practice Library"
-                                   FontSize="23"
+                                   FontSize="21"
                                    FontWeight="Bold"
-                                   Margin="0,12,0,5"
+                                   Margin="0,17,0,5"
                                    Foreground="#24213A"/>
 
-                        <TextBlock Text="Practice typing with ready-made passages."
+                        <TextBlock Text="Explore ready-made passages across different topics and difficulty levels."
                                    TextWrapping="Wrap"
                                    Foreground="#77718C"
-                                   Margin="0,5,0,20"/>
+                                   FontSize="13"
+                                   Margin="0,5,0,22"/>
 
-                        <Button Content="Explore Practice Library"/>
+                        <Button Content="Explore Library  →"
+                                Click="PracticeLibrary_Click"
+                                Style="{StaticResource DashboardButtonStyle}"/>
+
                     </StackPanel>
+
                 </Border>
 
-                <!-- Upload Document -->
+
+                <!-- Upload Document Card -->
 
                 <Border Grid.Column="1"
-                        Background="#EAF9F5"
+                        Background="#EFFAF6"
+                        BorderBrush="#DDF2E9"
+                        BorderThickness="1"
                         CornerRadius="18"
                         Padding="25"
                         Margin="10,0,0,0">
 
                     <StackPanel>
 
-                        <TextBlock Text="📄"
-                                   FontSize="35"/>
+                        <Border Background="#DDF4EA"
+                                CornerRadius="12"
+                                Width="55"
+                                Height="55"
+                                HorizontalAlignment="Left">
+
+                            <TextBlock Text="📄"
+                                       FontSize="27"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+
+                        </Border>
 
                         <TextBlock Text="Upload Document"
-                                   FontSize="23"
+                                   FontSize="21"
                                    FontWeight="Bold"
-                                   Margin="0,12,0,5"
+                                   Margin="0,17,0,5"
                                    Foreground="#24213A"/>
 
-                        <TextBlock Text="Use your own study material to create typing practice."
+                        <TextBlock Text="Import your own study notes and documents to create personalized typing practice."
                                    TextWrapping="Wrap"
                                    Foreground="#77718C"
-                                   Margin="0,5,0,20"/>
+                                   FontSize="13"
+                                   Margin="0,5,0,22"/>
 
-                        <Button Content="Upload Document"
-                                Click="UploadDocument_Click"/>
+                        <Button Content="Upload Document  →"
+                                Click="UploadDocument_Click"
+                                Style="{StaticResource DashboardButtonStyle}"/>
+
                     </StackPanel>
+
                 </Border>
+
             </Grid>
 
-            <!-- Bottom Information -->
 
-            <Border Background="White"
-                    CornerRadius="15"
-                    Padding="22"
-                    Margin="0,25,0,0">
+            <!-- Benefits Section -->
 
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
+            <TextBlock Text="WHY USE TYPELEARN?"
+                       FontSize="12"
+                       FontWeight="SemiBold"
+                       Foreground="#918AA5"
+                       Margin="0,30,0,15"/>
 
-                    <StackPanel Grid.Column="0">
-                        <TextBlock Text="◎ Improve Typing Speed"
+
+            <!-- Benefits Cards -->
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+
+                <!-- Benefit 1 -->
+
+                <Border Grid.Column="0"
+                        Background="White"
+                        BorderBrush="#ECE9F4"
+                        BorderThickness="1"
+                        CornerRadius="14"
+                        Padding="18"
+                        Margin="0,0,8,0">
+
+                    <StackPanel>
+
+                        <TextBlock Text="↗"
+                                   FontSize="25"
+                                   Foreground="#8250E8"/>
+
+                        <TextBlock Text="Improve Speed"
                                    FontWeight="Bold"
-                                   Foreground="#6135C8"/>
+                                   FontSize="14"
+                                   Foreground="#343047"
+                                   Margin="0,10,0,5"/>
 
-                        <TextBlock Text="Practice regularly."
+                        <TextBlock Text="Practice regularly to type faster."
                                    FontSize="12"
-                                   Foreground="#85819A"/>
+                                   Foreground="#85819A"
+                                   TextWrapping="Wrap"/>
+
                     </StackPanel>
 
-                    <StackPanel Grid.Column="1">
-                        <TextBlock Text="▤ Study More"
-                                   FontWeight="Bold"
-                                   Foreground="#6135C8"/>
+                </Border>
 
-                        <TextBlock Text="Revise your own notes."
+
+                <!-- Benefit 2 -->
+
+                <Border Grid.Column="1"
+                        Background="White"
+                        BorderBrush="#ECE9F4"
+                        BorderThickness="1"
+                        CornerRadius="14"
+                        Padding="18"
+                        Margin="4,0">
+
+                    <StackPanel>
+
+                        <TextBlock Text="▤"
+                                   FontSize="25"
+                                   Foreground="#8250E8"/>
+
+                        <TextBlock Text="Study Material"
+                                   FontWeight="Bold"
+                                   FontSize="14"
+                                   Foreground="#343047"
+                                   Margin="0,10,0,5"/>
+
+                        <TextBlock Text="Revise your own notes while typing."
                                    FontSize="12"
-                                   Foreground="#85819A"/>
+                                   Foreground="#85819A"
+                                   TextWrapping="Wrap"/>
+
                     </StackPanel>
 
-                    <StackPanel Grid.Column="2">
-                        <TextBlock Text="↗ Track Progress"
-                                   FontWeight="Bold"
-                                   Foreground="#6135C8"/>
+                </Border>
 
-                        <TextBlock Text="Monitor improvement."
+
+                <!-- Benefit 3 -->
+
+                <Border Grid.Column="2"
+                        Background="White"
+                        BorderBrush="#ECE9F4"
+                        BorderThickness="1"
+                        CornerRadius="14"
+                        Padding="18"
+                        Margin="8,0,0,0">
+
+                    <StackPanel>
+
+                        <TextBlock Text="◎"
+                                   FontSize="25"
+                                   Foreground="#8250E8"/>
+
+                        <TextBlock Text="Track Progress"
+                                   FontWeight="Bold"
+                                   FontSize="14"
+                                   Foreground="#343047"
+                                   Margin="0,10,0,5"/>
+
+                        <TextBlock Text="Monitor your typing performance."
                                    FontSize="12"
-                                   Foreground="#85819A"/>
+                                   Foreground="#85819A"
+                                   TextWrapping="Wrap"/>
+
                     </StackPanel>
 
-                </Grid>
-            </Border>
+                </Border>
+
+            </Grid>
 
         </StackPanel>
+
     </ScrollViewer>
+
 </UserControl>

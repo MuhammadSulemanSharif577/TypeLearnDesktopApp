@@ -1,18 +1,40 @@
 ﻿
 using System.Windows.Media;
+using TypeLearnDesktopApp.Helpers;
 
 namespace TypeLearnDesktopApp.ViewModels
 {
-    public class TypingCharacterViewModel
+    public class TypingCharacterViewModel : ViewModelBase
     {
-        public char Character { get; set; }
-        public bool IsCurrent { get; set; }
+        private char _character;
+        private Brush _foreground = Brushes.DarkSlateGray;
+        private bool _isCurrent;
+
+        public char Character
+        {
+            get => _character;
+            set
+            {
+                if (SetProperty(ref _character, value))
+                {
+                    OnPropertyChanged(nameof(DisplayCharacter));
+                }
+            }
+        }
 
         public string DisplayCharacter =>
-            Character == ' ' ? "\u00A0" :
-            Character == '\n' ? "\u00A0" :
-            Character.ToString();
+            Character == ' ' ? "\u00A0" : Character.ToString();
 
-        public Brush Foreground { get; set; } = Brushes.DarkSlateGray;
+        public Brush Foreground
+        {
+            get => _foreground;
+            set => SetProperty(ref _foreground, value);
+        }
+
+        public bool IsCurrent
+        {
+            get => _isCurrent;
+            set => SetProperty(ref _isCurrent, value);
+        }
     }
 }

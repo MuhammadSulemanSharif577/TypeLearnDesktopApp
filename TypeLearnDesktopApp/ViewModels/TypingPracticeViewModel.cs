@@ -10,7 +10,9 @@ namespace TypeLearnDesktopApp.ViewModels
     public class TypingPracticeViewModel : ViewModelBase
     {
         private readonly Stopwatch _stopwatch = new();
+
         public event Action? PracticeCompleted;
+
         private string _targetText = string.Empty;
         private string _typedText = string.Empty;
         private string _statusMessage = "Press Start Practice to begin.";
@@ -24,8 +26,6 @@ namespace TypeLearnDesktopApp.ViewModels
 
         private int _errorCount;
         private int _correctCharacters;
-
-        // Tracks every character attempt, including corrected mistakes.
         private int _totalCharacterAttempts;
 
         private string _elapsedTime = "00:00";
@@ -34,7 +34,8 @@ namespace TypeLearnDesktopApp.ViewModels
         {
             TargetText = targetText ?? string.Empty;
 
-            UpdateCharacterDisplay();
+            // Create character objects only once.
+            InitializeCharacterDisplay();
 
             StartCommand = new RelayCommand(
                 StartPractice,
@@ -43,8 +44,7 @@ namespace TypeLearnDesktopApp.ViewModels
             RestartCommand = new RelayCommand(RestartPractice);
         }
 
-        public ObservableCollection<TypingCharacterViewModel>
-            Characters
+        public ObservableCollection<TypingCharacterViewModel> Characters
         { get; } = new();
 
         public string TargetText
@@ -56,15 +56,16 @@ namespace TypeLearnDesktopApp.ViewModels
         public string TypedText
         {
             get => _typedText;
+
             set
             {
                 if (IsCompleted || !IsStarted)
                     return;
 
-                if (_typedText == value)
-                    return;
-
                 string newText = value ?? string.Empty;
+
+                if (_typedText == newText)
+                    return;
 
                 // Prevent typing beyond the passage length.
                 if (newText.Length > TargetText.Length)
@@ -72,10 +73,16 @@ namespace TypeLearnDesktopApp.ViewModels
                     newText = newText.Substring(0, TargetText.Length);
                 }
 
-                RecordNewCharacterAttempts(_typedText, newText);
+                string oldText = _typedText;
+
+                // Record attempts before updating the text.
+                RecordNewCharacterAttempts(oldText, newText);
 
                 if (SetProperty(ref _typedText, newText))
                 {
+                    // Update only characters affected by this change.
+                    UpdateCharacterDisplay(oldText, newText);
+
                     ProcessTyping();
                 }
             }
@@ -90,6 +97,7 @@ namespace TypeLearnDesktopApp.ViewModels
         public bool IsStarted
         {
             get => _isStarted;
+
             set
             {
                 if (SetProperty(ref _isStarted, value))
@@ -103,6 +111,7 @@ namespace TypeLearnDesktopApp.ViewModels
         public bool IsCompleted
         {
             get => _isCompleted;
+
             set
             {
                 if (SetProperty(ref _isCompleted, value))
@@ -151,11 +160,121 @@ namespace TypeLearnDesktopApp.ViewModels
             set => SetProperty(ref _elapsedTime, value);
         }
 
+        public int TotalCharacterAttempts => _totalCharacterAttempts;
+
+        public int ElapsedSeconds => (int)_stopwatch.Elapsed.TotalSeconds;
+
         public RelayCommand StartCommand { get; }
 
         public RelayCommand RestartCommand { get; }
 
-        private void StartPractice()
+
+        // --------------------------------------------------
+        // INITIAL CHARACTER CREATION
+        // --------------------------------------------------
+
+        private void InitializeCharacterDisplay()
+        {
+            Characters.Clear();
+
+            for (int i = 0; i < TargetText.Length; i++)
+            {
+                Characters.Add(new TypingCharacterViewModel
+                {
+                    Character = TargetText[i],
+                    Foreground = Brushes.DarkSlateGray,
+                    IsCurrent = i == 0
+                });
+            }
+        }
+
+
+        // --------------------------------------------------
+        // INCREMENTAL CHARACTER DISPLAY UPDATE
+        // --------------------------------------------------
+
+        private void UpdateCharacterDisplay(
+            string oldText,
+            string newText)
+        {
+            int prefixLength = 0;
+
+            // Find unchanged beginning.
+            while (prefixLength < oldText.Length &&
+                   prefixLength < newText.Length &&
+                   oldText[prefixLength] == newText[prefixLength])
+            {
+                prefixLength++;
+            }
+
+            int oldSuffixIndex = oldText.Length - 1;
+            int newSuffixIndex = newText.Length - 1;
+
+            // Find unchanged ending.
+            while (oldSuffixIndex >= prefixLength &&
+                   newSuffixIndex >= prefixLength &&
+                   oldText[oldSuffixIndex] == newText[newSuffixIndex])
+            {
+                oldSuffixIndex--;
+                newSuffixIndex--;
+            }
+
+            int updateEnd = Math.Max(
+                oldSuffixIndex + 1,
+                newSuffixIndex + 1);
+
+            // Update only the changed characters.
+            for (int i = prefixLength;
+                 i < updateEnd && i < Characters.Count;
+                 i++)
+            {
+                UpdateCharacterAt(i);
+            }
+
+            // Remove the old cursor position.
+            if (oldText.Length < Characters.Count)
+            {
+                UpdateCharacterAt(oldText.Length);
+            }
+
+            // Set the new cursor position.
+            if (newText.Length < Characters.Count)
+            {
+                UpdateCharacterAt(newText.Length);
+            }
+        }
+
+
+        private void UpdateCharacterAt(int index)
+        {
+            if (index < 0 || index >= Characters.Count)
+                return;
+
+            var character = Characters[index];
+
+            // Update character color.
+            if (index < TypedText.Length)
+            {
+                character.Foreground =
+                    TypedText[index] == TargetText[index]
+                        ? Brushes.ForestGreen
+                        : Brushes.Crimson;
+            }
+            else
+            {
+                character.Foreground = Brushes.DarkSlateGray;
+            }
+
+            // Update cursor position.
+            character.IsCurrent = index == TypedText.Length;
+        }
+
+
+        // --------------------------------------------------
+        // START PRACTICE
+        // --------------------------------------------------
+
+        public void StartPractice()
         {
             if (string.IsNullOrWhiteSpace(TargetText))
             {
@@ -170,15 +289,17 @@ namespace TypeLearnDesktopApp.ViewModels
             StatusMessage = "Practice started. Keep typing!";
         }
 
-        // Records newly inserted characters.
-        // Deleting characters does not remove previous mistakes.
+
+        // --------------------------------------------------
+        // CHARACTER ATTEMPT TRACKING
+        // --------------------------------------------------
+
         private void RecordNewCharacterAttempts(
             string oldText,
             string newText)
         {
             int prefixLength = 0;
 
-            // Find the unchanged beginning.
             while (prefixLength < oldText.Length &&
                    prefixLength < newText.Length &&
                    oldText[prefixLength] == newText[prefixLength])
@@ -189,7 +310,6 @@ namespace TypeLearnDesktopApp.ViewModels
             int oldSuffixIndex = oldText.Length - 1;
             int newSuffixIndex = newText.Length - 1;
 
-            // Find the unchanged ending.
             while (oldSuffixIndex >= prefixLength &&
                    newSuffixIndex >= prefixLength &&
                    oldText[oldSuffixIndex] == newText[newSuffixIndex])
@@ -198,8 +318,8 @@ namespace TypeLearnDesktopApp.ViewModels
                 newSuffixIndex--;
             }
 
-            // Determine how many new characters were inserted.
-            int insertedCount = newSuffixIndex - prefixLength + 1;
+            int insertedCount =
+                newSuffixIndex - prefixLength + 1;
 
             // Deletions do not count as new attempts.
             if (insertedCount <= 0)
@@ -224,67 +344,44 @@ namespace TypeLearnDesktopApp.ViewModels
         }
 
 
+        // --------------------------------------------------
+        // PROCESS TYPING
+        // --------------------------------------------------
+
         private void ProcessTyping()
         {
             if (!IsStarted || IsCompleted)
                 return;
 
-            UpdateCharacterDisplay();
             CalculateStatistics();
 
-            // Complete when the user reaches the passage length,
-            // even if some characters are incorrect.
+            // Complete when the user reaches the passage length.
             if (TypedText.Length >= TargetText.Length)
             {
                 _stopwatch.Stop();
 
                 ProgressPercentage = 100;
 
-                // Calculate final statistics using stopped time.
                 CalculateStatistics();
 
                 ElapsedTime = _stopwatch.Elapsed.ToString(@"mm\:ss");
 
                 IsCompleted = true;
 
-                StatusMessage = "Excellent! You completed the passage.";
+                StatusMessage =
+                    "Excellent! You completed the passage.";
 
                 PracticeCompleted?.Invoke();
             }
         }
 
 
-        private void UpdateCharacterDisplay()
-        {
-            Characters.Clear();
-
-            for (int i = 0; i < TargetText.Length; i++)
-            {
-                Brush characterColor = Brushes.DarkSlateGray;
-
-                if (i < TypedText.Length)
-                {
-                    characterColor =
-                        TypedText[i] == TargetText[i]
-                            ? Brushes.ForestGreen
-                            : Brushes.Crimson;
-                }
-
-                Characters.Add(new TypingCharacterViewModel
-                {
-                    Character = TargetText[i],
-                    Foreground = characterColor,
-
-                    // Cursor appears before the next character.
-                    IsCurrent = i == TypedText.Length
-                });
-            }
-        }
+        // --------------------------------------------------
+        // STATISTICS
+        // --------------------------------------------------
 
         private void CalculateStatistics()
         {
-            // Historical mistakes remain counted.
-            // CorrectCharacters counts successful character attempts.
             Accuracy = _totalCharacterAttempts == 0
                 ? 100
                 : (double)CorrectCharacters /
@@ -305,26 +402,33 @@ namespace TypeLearnDesktopApp.ViewModels
                 : CorrectCharacters / 5.0 / elapsedMinutes;
         }
 
+
         public void RefreshStatistics()
         {
             if (!IsStarted || IsCompleted)
                 return;
 
-            ElapsedTime = _stopwatch.Elapsed.ToString(@"mm\:ss");
+            ElapsedTime =
+                _stopwatch.Elapsed.ToString(@"mm\:ss");
 
             CalculateStatistics();
         }
 
-        private void RestartPractice()
+
+        // --------------------------------------------------
+        // RESTART PRACTICE
+        // --------------------------------------------------
+
+        public void RestartPractice()
         {
             _stopwatch.Reset();
 
-            // Reset the text without recording deletion attempts.
+            string oldText = _typedText;
+
             _typedText = string.Empty;
 
             OnPropertyChanged(nameof(TypedText));
 
-            // Reset historical statistics.
             _totalCharacterAttempts = 0;
 
             IsCompleted = false;
@@ -337,7 +441,8 @@ namespace TypeLearnDesktopApp.ViewModels
             ProgressPercentage = 0;
             ElapsedTime = "00:00";
 
-            UpdateCharacterDisplay();
+            // Reset existing character objects instead of recreating them.
+            UpdateCharacterDisplay(oldText, string.Empty);
 
             StatusMessage = "Press Start Practice to begin.";
 

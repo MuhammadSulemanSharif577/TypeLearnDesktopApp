@@ -26,5 +26,8 @@ namespace TypeLearnDesktopApp.Models
 
         [Column("created_at")]
         public DateTime CreatedAt { get; set; }
+
+        [Column("session_timeout_minutes")]
+        public int SessionTimeoutMinutes { get; set; } = 15;
     }
 }

@@ -1,140 +1,178 @@
 ﻿<UserControl x:Class="TypeLearnDesktopApp.Views.TypingPracticeView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Focusable="True"
+             PreviewKeyDown="TypingPracticeView_PreviewKeyDown"
+             PreviewTextInput="TypingPracticeView_PreviewTextInput">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto"
-                  Background="#FAF9FF">
+    <UserControl.Resources>
+        <Style x:Key="CurvedButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#0078D7"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Style.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="12"/>
+                    <!-- Pill shape -->
+                </Style>
+            </Style.Resources>
+        </Style>
+    </UserControl.Resources>
 
-        <StackPanel Margin="35">
 
-            <!-- Page Heading -->
+    <Grid Background="#FAF9FF">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Heading -->
+        <StackPanel Grid.Row="0" Margin="25,15,25,10">
 
             <TextBlock Text="Typing Workspace"
-                       FontSize="14"
+                       FontSize="13"
                        Foreground="#85819A"/>
 
             <TextBlock Text="Typing Practice"
-                       FontSize="29"
+                       FontSize="25"
                        FontWeight="Bold"
                        Foreground="#29223A"
-                       Margin="0,8,0,5"/>
+                       Margin="0,4,0,3"/>
 
-            <TextBlock Text="Type the passage below as accurately as possible."
-                       FontSize="14"
-                       Foreground="#817A90"
-                       Margin="0,0,0,25"/>
+            <TextBlock Text="View the passage and monitor your practice progress."
+                       FontSize="13"
+                       Foreground="#817A90"/>
 
-            <!-- Statistics -->
+        </StackPanel>
 
-            <UniformGrid Columns="4"
-                         Margin="0,0,0,20">
-
-                <Border Background="White"
-                        CornerRadius="12"
-                        Padding="15"
-                        Margin="4">
-
-                    <StackPanel>
-                        <TextBlock Text="WPM"
-                                   Foreground="#898195"/>
-
-                        <TextBlock Text="{Binding Wpm}"
-                                   FontSize="25"
-                                   FontWeight="Bold"
-                                   Foreground="#7040C8"/>
-                    </StackPanel>
-                </Border>
-
-                <Border Background="White"
-                        CornerRadius="12"
-                        Padding="15"
-                        Margin="4">
-
-                    <StackPanel>
-                        <TextBlock Text="Accuracy"
-                                   Foreground="#898195"/>
-
-                        <TextBlock Text="{Binding Accuracy, StringFormat={}{0:F1}%}"
-                                   FontSize="25"
-                                   FontWeight="Bold"
-                                   Foreground="#7040C8"/>
-                    </StackPanel>
-                </Border>
-
-                <Border Background="White"
-                        CornerRadius="12"
-                        Padding="15"
-                        Margin="4">
-
-                    <StackPanel>
-                        <TextBlock Text="Errors"
-                                   Foreground="#898195"/>
-
-                        <TextBlock Text="{Binding ErrorCount}"
-                                   FontSize="25"
-                                   FontWeight="Bold"
-                                   Foreground="#D95370"/>
-                    </StackPanel>
-                </Border>
-
-                <Border Background="White"
-                        CornerRadius="12"
-                        Padding="15"
-                        Margin="4">
-
-                    <StackPanel>
-                        <TextBlock Text="Time"
-                                   Foreground="#898195"/>
-
-                        <TextBlock Text="{Binding ElapsedTime}"
-                                   FontSize="25"
-                                   FontWeight="Bold"
-                                   Foreground="#7040C8"/>
-                    </StackPanel>
-                </Border>
-
-            </UniformGrid>
-
-            <!-- Progress -->
+        <!-- Statistics -->
+        <UniformGrid Grid.Row="1"
+                     Columns="4"
+                     Margin="21,5,21,10">
 
             <Border Background="White"
-                    CornerRadius="12"
-                    Padding="20"
-                    Margin="0,0,0,20">
-
+                    CornerRadius="10"
+                    Padding="12"
+                    Margin="4">
                 <StackPanel>
-
-                    <TextBlock Text="Practice Progress"
-                               FontSize="16"
-                               FontWeight="SemiBold"
-                               Foreground="#342B47"
-                               Margin="0,0,0,10"/>
-
-                    <ProgressBar Value="{Binding ProgressPercentage}"
-                                 Maximum="100"
-                                 Height="12"
-                                 Foreground="#8250E8"
-                                 Background="#EEE8FA"/>
-
+                    <TextBlock Text="WPM"
+                               Foreground="#898195"/>
+                    <TextBlock Text="{Binding Wpm, StringFormat={}{0:F0}}"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="#7040C8"/>
                 </StackPanel>
             </Border>
 
-            <!-- Target Passage with Live Cursor -->
+            <Border Background="White"
+                    CornerRadius="10"
+                    Padding="12"
+                    Margin="4">
+                <StackPanel>
+                    <TextBlock Text="Accuracy"
+                               Foreground="#898195"/>
+                    <TextBlock Text="{Binding Accuracy, StringFormat={}{0:F1}%}"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="#7040C8"/>
+                </StackPanel>
+            </Border>
 
             <Border Background="White"
-                    CornerRadius="16"
-                    Padding="25"
-                    Margin="0,0,0,20">
-
+                    CornerRadius="10"
+                    Padding="12"
+                    Margin="4">
                 <StackPanel>
+                    <TextBlock Text="Errors"
+                               Foreground="#898195"/>
+                    <TextBlock Text="{Binding ErrorCount}"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="#D95370"/>
+                </StackPanel>
+            </Border>
 
-                    <TextBlock Text="Target Passage"
-                               FontSize="19"
+            <Border Background="White"
+                    CornerRadius="10"
+                    Padding="12"
+                    Margin="4">
+                <StackPanel>
+                    <TextBlock Text="Time"
+                               Foreground="#898195"/>
+                    <TextBlock Text="{Binding ElapsedTime}"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="#7040C8"/>
+                </StackPanel>
+            </Border>
+
+        </UniformGrid>
+
+        <!-- Progress -->
+        <Border Grid.Row="2"
+                Background="White"
+                CornerRadius="10"
+                Padding="12,8"
+                Margin="25,0,25,10">
+
+            <StackPanel>
+
+                <DockPanel Margin="0,0,0,5">
+
+                    <TextBlock Text="Practice Progress"
                                FontWeight="SemiBold"
-                               Foreground="#342B47"
-                               Margin="0,0,0,15"/>
+                               Foreground="#342B47"/>
 
-                    <ItemsControl ItemsSource="{Binding Characters}">
+                    <TextBlock Text="{Binding ProgressPercentage,
+                                              StringFormat={}{0:F0}%}"
+                               DockPanel.Dock="Right"
+                               Foreground="#7040C8"/>
+
+                </DockPanel>
+
+                <ProgressBar Value="{Binding ProgressPercentage}"
+                             Maximum="100"
+                             Height="9"
+                             Foreground="#8250E8"
+                             Background="#EEE8FA"/>
+
+            </StackPanel>
+
+        </Border>
+
+        <!-- Target Passage -->
+        <Border Grid.Row="3"
+                Background="White"
+                CornerRadius="12"
+                Padding="20"
+                Margin="25,0,25,10">
+
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0"
+                           Text="Target Passage"
+                           FontSize="19"
+                           FontWeight="SemiBold"
+                           Foreground="#342B47"
+                           Margin="0,0,0,12"/>
+
+                <ScrollViewer x:Name="TargetPassageScrollViewer"
+                              Grid.Row="1"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+
+                    <ItemsControl  x:Name="TargetPassageItemsControl"
+                                   ItemsSource="{Binding Characters}">
 
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
@@ -182,77 +220,119 @@
 
                     </ItemsControl>
 
+                </ScrollViewer>
+
+            </Grid>
+
+        </Border>
+
+        <!-- Bottom Status, Buttons and Start Instruction -->
+        <Grid Grid.Row="4"
+              Margin="25,0,25,12">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Status and Buttons -->
+            <Grid Grid.Row="0">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           Text="{Binding StatusMessage}"
+                           FontSize="18"
+                           FontWeight="SemiBold"
+                           Foreground="#7040C8"
+                           VerticalAlignment="Center"
+                           TextWrapping="Wrap"
+                           Margin="0,0,10,0"/>
+
+                <StackPanel Grid.Column="1"
+                          Orientation="Horizontal">
+                    
+                    
+
+                    <Button Content="Cancel"
+                          Click="CancelPractice_Click"
+                          Style="{StaticResource CurvedButtonStyle}"   
+                          Background="#FCE8E8"
+                          Foreground="#C0392B"
+                          Padding="14,9"
+                          BorderThickness="0"
+                          
+                          Margin="0,0,8,0"/>
+
+                    <Button Content="Select New Document"
+                          Click="NewDocument_Click"
+                          Style="{StaticResource CurvedButtonStyle}" 
+                          Background="#F0EBFF"
+                          Foreground="#7040C8"
+                          Padding="14,9"
+                          BorderThickness="0"
+                          Margin="0,0,8,0"/>
+
+                    <Button Content="Start Practice"
+                          Command="{Binding StartCommand}"
+                          Style="{StaticResource CurvedButtonStyle}" 
+                          Click="StartPractice_Click"
+                          Background="#8250E8"
+                          Foreground="White"
+                          Padding="14,9"
+                          BorderThickness="0"
+                          Margin="0,0,8,0"/>
+
+                    <Button Content="Restart"
+                          Command="{Binding RestartCommand}"
+                          Style="{StaticResource CurvedButtonStyle}" 
+                          Click="RestartPractice_Click"
+                          Background="#F0EBFF"
+                          Foreground="#7040C8"
+                           Padding="14,9"
+                          BorderThickness="0"/>
+
                 </StackPanel>
-            </Border>
 
-            <!-- Typing Input -->
+            </Grid>
 
-            <Border Background="White"
-                    CornerRadius="16"
-                    Padding="25">
+            <!-- Press Space Instruction -->
+            <TextBlock Grid.Row="1"
+                       Text="Press Space to start"
+                       FontSize="20"
+                       FontWeight="SemiBold"
+                       Foreground="#7952B3"
+                       HorizontalAlignment="Center"
+                       Margin="0,12,0,0">
 
-                <StackPanel>
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
 
-                    <TextBlock Text="Your Typing Area"
-                               FontSize="19"
-                               FontWeight="SemiBold"
-                               Foreground="#342B47"
-                               Margin="0,0,0,12"/>
+                        <Setter Property="Visibility"
+                                Value="Visible"/>
 
-                    <TextBox x:Name="TypingInputBox"
-         Text="{Binding TypedText,
-                        UpdateSourceTrigger=PropertyChanged}"
-         IsEnabled="{Binding CanType}"
-         AcceptsReturn="True"
-         TextWrapping="Wrap"
-         VerticalScrollBarVisibility="Auto"
-         Height="180"
-         Padding="15"
-         FontSize="16"
-         FontFamily="Consolas"
-         Background="#FAF8FF"
-         Foreground="#342B47"
-         BorderBrush="#E5DDF8"
-         BorderThickness="1"/>
+                        <Style.Triggers>
 
-                    <TextBlock Text="{Binding StatusMessage}"
-                               Foreground="#7040C8"
-                               TextWrapping="Wrap"
-                               Margin="0,15,0,15"/>
+                            <DataTrigger Binding="{Binding IsStarted}"
+                                         Value="True">
 
-                    <!-- Action Buttons -->
+                                <Setter Property="Visibility"
+                                        Value="Collapsed"/>
 
-                    <StackPanel Orientation="Horizontal"
-                                HorizontalAlignment="Right">
+                            </DataTrigger>
 
-                        <Button Content="Select New Document"
-                                Click="NewDocument_Click"
-                                Background="#F0EBFF"
-                                Foreground="#7040C8"
-                                Padding="18,11"
-                                BorderThickness="0"
-                                Margin="0,0,10,0"/>
+                        </Style.Triggers>
 
-                        <Button Content="Start Practice"
-                                Command="{Binding StartCommand}"
-                                Background="#8250E8"
-                                Foreground="White"
-                                Padding="18,11"
-                                BorderThickness="0"
-                                Margin="0,0,10,0"/>
+                    </Style>
+                </TextBlock.Style>
 
-                        <Button Content="Restart"
-                                Command="{Binding RestartCommand}"
-                                Background="#F0EBFF"
-                                Foreground="#7040C8"
-                                Padding="18,11"
-                                BorderThickness="0"/>
+            </TextBlock>
 
-                    </StackPanel>
+        </Grid>
 
-                </StackPanel>
-            </Border>
+    </Grid>
 
-        </StackPanel>
-    </ScrollViewer>
 </UserControl>

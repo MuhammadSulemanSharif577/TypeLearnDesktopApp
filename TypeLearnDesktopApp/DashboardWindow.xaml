@@ -19,107 +19,343 @@
         </Grid.ColumnDefinitions>
 
         <!-- LEFT SIDEBAR -->
-
         <Border Grid.Column="0"
-                Background="#F4F0FF"
-                Padding="20">
+                Background="#F3F0FC"
+                Padding="16">
 
-            <DockPanel LastChildFill="False">
+            <Border.Resources>
 
-                <!-- USER PROFILE AT BOTTOM -->
+                <!-- NORMAL SIDEBAR BUTTON STYLE -->
+                <Style x:Key="SidebarButtonStyle"
+                       TargetType="Button">
 
-                <Border DockPanel.Dock="Bottom"
-                        Background="White"
-                        CornerRadius="12"
-                        Padding="10"
-                        Margin="0,15,0,5">
+                    <Setter Property="Height" Value="48"/>
+                    <Setter Property="Margin" Value="0,4"/>
+                    <Setter Property="Padding" Value="14,0"/>
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Foreground" Value="#625B78"/>
+                    <Setter Property="BorderThickness" Value="0"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                    <Setter Property="Cursor" Value="Hand"/>
+                    <Setter Property="FontSize" Value="14"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
 
-                    <StackPanel>
-                        <TextBlock x:Name="UserNameText"
-                                   Text="Student User"
-                                   FontWeight="Bold"
-                                   Foreground="#24213A"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
 
-                        <TextBlock x:Name="UserEmailText"
-                                   Text="student@example.com"
-                                   FontSize="11"
-                                   Foreground="#85819A"
-                                   TextTrimming="CharacterEllipsis"/>
-                    </StackPanel>
-                </Border>
+                                <Border x:Name="ButtonBorder"
+                                        Background="{TemplateBinding Background}"
+                                        CornerRadius="11"
+                                        Padding="{TemplateBinding Padding}">
 
-                <!-- SIDEBAR MENU -->
+                                    <ContentPresenter
+                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalAlignment="Center"/>
 
-                <StackPanel DockPanel.Dock="Top">
+                                </Border>
 
-                    <StackPanel Orientation="Horizontal"
-                                Margin="0,15,0,35">
+                                <ControlTemplate.Triggers>
 
-                        <Border Width="42"
-                                Height="42"
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="ButtonBorder"
+                                                Property="Background"
+                                                Value="#E8E1F8"/>
+
+                                        <Setter Property="Foreground"
+                                                Value="#7040C8"/>
+                                    </Trigger>
+
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter TargetName="ButtonBorder"
+                                                Property="Background"
+                                                Value="#DDD1F5"/>
+                                    </Trigger>
+
+                                    <Trigger Property="IsEnabled" Value="False">
+                                        <Setter Property="Opacity"
+                                                Value="0.5"/>
+                                    </Trigger>
+
+                                </ControlTemplate.Triggers>
+
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+
+                </Style>
+
+                <!-- ACTIVE SIDEBAR BUTTON STYLE -->
+                <Style x:Key="ActiveSidebarButtonStyle"
+       TargetType="Button"
+       BasedOn="{StaticResource SidebarButtonStyle}">
+
+                    <!-- Permanent selected color -->
+                    <Setter Property="Background" Value="#5B21B6"/>
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="ButtonBorder"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="11"
+                        Padding="{TemplateBinding Padding}">
+
+                                    <ContentPresenter
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+
+            </Border.Resources>
+
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- LOGO AND BRAND -->
+                <StackPanel Grid.Row="0"
+                            Margin="4,12,4,35">
+
+                    <StackPanel Orientation="Horizontal">
+
+                        <Border Width="44"
+                                Height="44"
                                 Background="#8250E8"
-                                CornerRadius="12">
+                                CornerRadius="13">
 
                             <TextBlock Text="T"
-                                       FontSize="28"
+                                       FontSize="29"
                                        FontWeight="Bold"
                                        Foreground="White"
                                        HorizontalAlignment="Center"
                                        VerticalAlignment="Center"/>
+
                         </Border>
 
-                        <StackPanel Margin="10,0,0,0"
+                        <StackPanel Margin="11,0,0,0"
                                     VerticalAlignment="Center">
 
                             <TextBlock Text="TypeLearn"
-                                       FontSize="20"
+                                       FontSize="21"
                                        FontWeight="Bold"
-                                       Foreground="#6135C8"/>
+                                       Foreground="#34254F"/>
 
-                            <TextBlock Text="Learn While You Type"
-                                       FontSize="10"
-                                       Foreground="#85819A"/>
+                            <TextBlock Text="LEARN WHILE YOU TYPE"
+                                       FontSize="9"
+                                       FontWeight="SemiBold"
+                                       Foreground="#938AA8"/>
+
                         </StackPanel>
+
                     </StackPanel>
-
-                    <Button Content="⌂   Home"
-                            Background="#8250E8"
-                            Foreground="White"
-                            Margin="0,5"
-                            Click="HomeButton_Click"/>
-
-                    <Button Content="▤   Practice Library"
-                            Background="Transparent"
-                            Foreground="#514B65"
-                            Margin="0,5"/>
-
-                    <Button Content="▧   My Documents"
-                            Background="Transparent"
-                            Foreground="#514B65"
-                            Margin="0,5"/>
-
-                    <Button Content="◷   Practice History"
-                            Background="Transparent"
-                            Foreground="#514B65"
-                            Margin="0,5"/>
-
-                    <Button Content="▥   Progress"
-                            Background="Transparent"
-                            Foreground="#514B65"
-                            Margin="0,5"/>
-
-                    <Button Content="⚙   Settings"
-                            Background="Transparent"
-                            Foreground="#514B65"
-                            Margin="0,5"/>
 
                 </StackPanel>
 
-            </DockPanel>
+                <!-- NAVIGATION MENU -->
+                <StackPanel Grid.Row="1">
+
+                    <TextBlock Text="MAIN MENU"
+                               FontSize="10"
+                               FontWeight="Bold"
+                               Foreground="#9A92AA"
+                               Margin="12,0,0,12"/>
+
+                    <!-- HOME -->
+                    <Button x:Name="HomeNavButton"
+                            Style="{StaticResource SidebarButtonStyle}"
+                            Click="HomeButton_Click">
+
+                        <StackPanel Orientation="Horizontal">
+
+                            <TextBlock Text="&#xE80F;"
+                                       FontFamily="Segoe MDL2 Assets"
+                                       FontSize="17"
+                                       Width="32"
+                                       VerticalAlignment="Center"/>
+
+                            <TextBlock Text="Home"
+                                       VerticalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Button>
+
+                    <!-- PRACTICE LIBRARY -->
+                    <Button x:Name="PracticeLibraryNavButton"
+                            Style="{StaticResource SidebarButtonStyle}"
+                            Click="PracticeLibrary_Click">
+
+                        <StackPanel Orientation="Horizontal">
+
+                            <TextBlock Text="&#xE8F1;"
+                                       FontFamily="Segoe MDL2 Assets"
+                                       FontSize="17"
+                                       Width="32"
+                                       VerticalAlignment="Center"/>
+
+                            <TextBlock Text="Practice Library"
+                                       VerticalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Button>
+
+                    <!-- AI CONTENT GENERATOR -->
+                    <Button x:Name="AINavButton"
+                            Style="{StaticResource SidebarButtonStyle}"
+                            Click="AIContentGenerator_Click">
+
+                        <StackPanel Orientation="Horizontal">
+
+                            <TextBlock Text="&#xE734;"
+                                       FontFamily="Segoe MDL2 Assets"
+                                       FontSize="17"
+                                       Width="32"
+                                       VerticalAlignment="Center"/>
+
+                            <TextBlock Text="AI Content Generator"
+                                       VerticalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Button>
+
+                    <!-- MY DOCUMENTS -->
+                    <Button x:Name="MyDocumentsNavButton"
+                            Style="{StaticResource SidebarButtonStyle}"
+                            Click="MyDocuments_Click">
+
+                        <StackPanel Orientation="Horizontal">
+
+                            <TextBlock Text="&#xE8A5;"
+                                       FontFamily="Segoe MDL2 Assets"
+                                       FontSize="17"
+                                       Width="32"
+                                       VerticalAlignment="Center"/>
+
+                            <TextBlock Text="My Documents"
+                                       VerticalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Button>
+
+                    <!-- TYPING HISTORY -->
+                    <Button x:Name="TypingHistoryNavButton"
+                            Style="{StaticResource SidebarButtonStyle}"
+                            Click="TypingHistory_Click">
+
+                        <StackPanel Orientation="Horizontal">
+
+                            <TextBlock Text="&#xE81C;"
+                                       FontFamily="Segoe MDL2 Assets"
+                                       FontSize="17"
+                                       Width="32"
+                                       VerticalAlignment="Center"/>
+
+                            <TextBlock Text="Typing History"
+                                       VerticalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Button>
+
+                    <!-- PREFERENCES -->
+                    <TextBlock Text="PREFERENCES"
+                               FontSize="10"
+                               FontWeight="Bold"
+                               Foreground="#9A92AA"
+                               Margin="12,28,0,12"/>
+
+                    <!-- SETTINGS -->
+                    <Button x:Name="SettingsNavButton"
+        Style="{StaticResource SidebarButtonStyle}"
+        Click="Settings_Click">
+
+                        <StackPanel Orientation="Horizontal">
+
+                            <TextBlock Text="&#xE713;"
+                                       FontFamily="Segoe MDL2 Assets"
+                                       FontSize="17"
+                                       Width="32"
+                                       VerticalAlignment="Center"/>
+
+                            <TextBlock Text="Settings"
+                                       VerticalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Button>
+
+                </StackPanel>
+
+                <!-- USER PROFILE -->
+                <Border Grid.Row="2"
+                        Background="White"
+                        CornerRadius="13"
+                        Padding="12"
+                        Margin="0,15,0,5">
+
+                    <Grid>
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="42"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0"
+                                Width="36"
+                                Height="36"
+                                CornerRadius="18"
+                                Background="#E8DFFC">
+
+                            <TextBlock Text="&#xE77B;"
+                                       FontFamily="Segoe MDL2 Assets"
+                                       FontSize="19"
+                                       Foreground="#8250E8"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+
+                        </Border>
+
+                        <StackPanel Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Margin="8,0,0,0">
+
+                            <TextBlock x:Name="UserNameText"
+                                       Text="Student User"
+                                       FontWeight="Bold"
+                                       FontSize="12"
+                                       Foreground="#34254F"
+                                       TextTrimming="CharacterEllipsis"/>
+
+                            <TextBlock x:Name="UserEmailText"
+                                       Text="student@example.com"
+                                       FontSize="10"
+                                       Foreground="#938AA8"
+                                       TextTrimming="CharacterEllipsis"/>
+
+                        </StackPanel>
+
+                    </Grid>
+
+                </Border>
+
+            </Grid>
+
         </Border>
 
         <!-- MAIN CONTENT AREA -->
-
         <Grid Grid.Column="1">
 
             <Grid.RowDefinitions>
@@ -128,7 +364,6 @@
             </Grid.RowDefinitions>
 
             <!-- NAVIGATION HEADER -->
-
             <Border Grid.Row="0"
                     Background="White"
                     Padding="20,10">
@@ -153,14 +388,15 @@
                                Margin="20,0,0,0"/>
 
                 </StackPanel>
+
             </Border>
 
             <!-- VIEW HOST -->
-
             <ContentControl x:Name="MainContentHost"
-                           Grid.Row="1"/>
+                            Grid.Row="1"/>
 
         </Grid>
 
     </Grid>
+
 </Window>

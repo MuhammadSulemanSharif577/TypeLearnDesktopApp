@@ -1,0 +1,188 @@
+﻿<UserControl x:Class="TypeLearnDesktopApp.Views.TypingSessionDetailView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#FAF9FF">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+
+        <StackPanel Margin="30">
+
+            <!-- Heading -->
+            <TextBlock Text="Typing Session Details"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="#30234A"
+                       Margin="0,0,0,8"/>
+
+            <TextBlock Text="Review your typing performance and original passage."
+                       FontSize="14"
+                       Foreground="#777087"
+                       Margin="0,0,0,25"/>
+
+            <!-- Session Information -->
+            <Border Background="White"
+                    CornerRadius="14"
+                    Padding="22"
+                    BorderBrush="#EEE9F5"
+                    BorderThickness="1">
+
+                <StackPanel>
+
+                    <TextBlock Text="{Binding PassageTitle}"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="#30234A"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,10"/>
+
+                    <WrapPanel Margin="0,0,0,20">
+
+                        <Border Background="#F0E9FF"
+                                CornerRadius="6"
+                                Padding="10,5"
+                                Margin="0,0,10,5">
+                            <TextBlock Text="{Binding SourceType}"
+                                       Foreground="#8250E8"
+                                       FontWeight="SemiBold"/>
+                        </Border>
+
+                        <TextBlock Text="{Binding SourceName, StringFormat=Source: {0}}"
+                                   Foreground="#777087"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,10,5"/>
+
+                        <TextBlock Text="{Binding CompletedAt, StringFormat=Completed: {0:dd MMM yyyy, hh:mm tt}}"
+                                   Foreground="#777087"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,0,5"/>
+
+                    </WrapPanel>
+
+                    <Separator Background="#EAE5F0"
+                               Margin="0,0,0,20"/>
+
+                    <!-- Performance Statistics -->
+                    <TextBlock Text="Performance Summary"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="#30234A"
+                               Margin="0,0,0,15"/>
+
+                    <UniformGrid Columns="4">
+
+                        <Border Background="#F4F0FF"
+                                CornerRadius="9"
+                                Padding="12"
+                                Margin="0,0,8,0">
+                            <StackPanel>
+                                <TextBlock Text="WPM"
+                                           Foreground="#777087"/>
+                                <TextBlock Text="{Binding Wpm, StringFormat={}{0:F1}}"
+                                           FontSize="23"
+                                           FontWeight="Bold"
+                                           Foreground="#8250E8"
+                                           Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#F4F0FF"
+                                CornerRadius="9"
+                                Padding="12"
+                                Margin="0,0,8,0">
+                            <StackPanel>
+                                <TextBlock Text="Accuracy"
+                                           Foreground="#777087"/>
+                                <TextBlock Text="{Binding Accuracy, StringFormat={}{0:F1}%}"
+                                           FontSize="23"
+                                           FontWeight="Bold"
+                                           Foreground="#8250E8"
+                                           Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#FFF3F2"
+                                CornerRadius="9"
+                                Padding="12"
+                                Margin="0,0,8,0">
+                            <StackPanel>
+                                <TextBlock Text="Errors"
+                                           Foreground="#777087"/>
+                                <TextBlock Text="{Binding ErrorCount}"
+                                           FontSize="23"
+                                           FontWeight="Bold"
+                                           Foreground="#D9534F"
+                                           Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#F4F0FF"
+                                CornerRadius="9"
+                                Padding="12">
+                            <StackPanel>
+                                <TextBlock Text="Duration"
+                                           Foreground="#777087"/>
+                                <TextBlock Text="{Binding DurationSeconds, StringFormat={}{0}s}"
+                                           FontSize="23"
+                                           FontWeight="Bold"
+                                           Foreground="#8250E8"
+                                           Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                    </UniformGrid>
+
+                    <Separator Background="#EAE5F0"
+                               Margin="0,22,0,20"/>
+
+                    <!-- Original Passage -->
+                    <TextBlock Text="Original Practice Passage"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="#30234A"
+                               Margin="0,0,0,12"/>
+
+                    <Border Background="#FAF9FF"
+                            BorderBrush="#E8E2F2"
+                            BorderThickness="1"
+                            CornerRadius="9"
+                            Padding="16">
+
+                        <TextBlock Text="{Binding PassageText}"
+                                   FontSize="14"
+                                   Foreground="#494158"
+                                   TextWrapping="Wrap"
+                                   LineHeight="25"/>
+
+                    </Border>
+
+                    <!-- Replay Button -->
+                    <Button Content="Practice Again"
+                            Click="PracticeAgain_Click"
+                            Background="#8250E8"
+                            Foreground="White"
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Padding="22,12"
+                            BorderThickness="0"
+                            HorizontalAlignment="Right"
+                            Cursor="Hand"
+                            Margin="0,22,0,0">
+
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="8"/>
+                            </Style>
+                        </Button.Resources>
+
+                    </Button>
+
+                </StackPanel>
+
+            </Border>
+
+        </StackPanel>
+
+    </ScrollViewer>
+
+</UserControl>

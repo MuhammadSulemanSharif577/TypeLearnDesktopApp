@@ -10,7 +10,8 @@ namespace TypeLearnDesktopApp.Views
 {
     public partial class UploadDocumentView : UserControl
     {
-        public event Action<string>? PassageSelectionRequested;
+        // Now passes both extracted text and original filename.
+        public event Action<string, string>? PassageSelectionRequested;
 
         public UploadDocumentView()
         {
@@ -31,10 +32,12 @@ namespace TypeLearnDesktopApp.Views
             object sender, RoutedEventArgs e)
         {
             if (DataContext is UploadDocumentViewModel viewModel &&
-                !string.IsNullOrWhiteSpace(viewModel.ExtractedText))
+                !string.IsNullOrWhiteSpace(viewModel.ExtractedText) &&
+                viewModel.SelectedDocument != null)
             {
                 PassageSelectionRequested?.Invoke(
-                    viewModel.ExtractedText);
+                    viewModel.ExtractedText,
+                    viewModel.SelectedDocument.FileName);
             }
             else
             {

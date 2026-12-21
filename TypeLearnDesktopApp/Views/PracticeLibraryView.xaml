@@ -1,0 +1,113 @@
+﻿<UserControl x:Class="TypeLearnDesktopApp.Views.PracticeLibraryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#FAF9FF">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="30">
+
+            <TextBlock Text="Practice Library"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="#29233D"/>
+
+            <TextBlock Text="Choose a passage and improve your typing skills."
+                       FontSize="14"
+                       Foreground="#777184"
+                       Margin="0,5,0,25"/>
+
+            <!-- Filters -->
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="2*"/>
+                </Grid.ColumnDefinitions>
+
+                <ComboBox Grid.Column="0"
+                          ItemsSource="{Binding Categories}"
+                          SelectedItem="{Binding SelectedCategory}"
+                          DisplayMemberPath="CategoryName"
+                          SelectedValuePath="CategoryId"
+                          Height="40"
+                          Margin="0,0,10,0"
+                          Padding="8"/>
+
+                <ComboBox Grid.Column="1"
+                          ItemsSource="{Binding DifficultyLevels}"
+                          SelectedItem="{Binding SelectedDifficulty}"
+                          Height="40"
+                          Margin="0,0,10,0"
+                          Padding="8"/>
+
+                <TextBox Grid.Column="2"
+                         Text="{Binding SearchText,
+                             UpdateSourceTrigger=PropertyChanged}"
+                         Height="40"
+                         Padding="10"
+                         VerticalContentAlignment="Center"
+                         ToolTip="Search passages by title"/>
+            </Grid>
+
+            <!-- Passage list -->
+            <ItemsControl ItemsSource="{Binding Passages}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="White"
+                                CornerRadius="12"
+                                Padding="20"
+                                Margin="0,0,0,15"
+                                BorderBrush="#E9E3F5"
+                                BorderThickness="1">
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Title}"
+                                               FontSize="17"
+                                               FontWeight="SemiBold"
+                                               Foreground="#30264A"/>
+
+                                    <TextBlock Text="{Binding Category.CategoryName}"
+                                               FontSize="12"
+                                               Foreground="#8250E8"
+                                               Margin="0,6,0,0"/>
+
+                                    <TextBlock FontSize="12"
+                                               Foreground="#777184"
+                                               Margin="0,6,0,0">
+                                        <Run Text="{Binding DifficultyLevel}"/>
+                                        <Run Text="  |  "/>
+                                        <Run Text="{Binding WordCount}"/>
+                                        <Run Text=" words"/>
+                                    </TextBlock>
+                                </StackPanel>
+
+                                <Button Grid.Column="1"
+                                        Content="Start Practice"
+                                        Padding="18,10"
+                                        Background="#8250E8"
+                                        Foreground="White"
+                                        BorderThickness="0"
+                                        FontWeight="SemiBold"
+                                        Cursor="Hand"
+                                        Click="StartPractice_Click"
+                                        Tag="{Binding}"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Text="{Binding StatusMessage}"
+                       Foreground="#777184"
+                       FontSize="13"
+                       Margin="0,10,0,10"/>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

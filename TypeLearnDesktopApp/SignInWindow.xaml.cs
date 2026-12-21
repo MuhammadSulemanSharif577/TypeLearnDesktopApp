@@ -16,12 +16,13 @@ namespace TypeLearnDesktopApp
         }
 
         private async void SignIn_Click(
-            object sender, RoutedEventArgs e)
+     object sender, RoutedEventArgs e)
         {
             string email = EmailBox.Text.Trim();
             string password = PasswordBox.Password;
 
-            if (email == "" || password == "")
+            if (string.IsNullOrWhiteSpace(email) ||
+                string.IsNullOrWhiteSpace(password))
             {
                 MessageText.Text =
                     "Please enter your email and password.";
@@ -30,27 +31,26 @@ namespace TypeLearnDesktopApp
 
             try
             {
-                var user = await authService.LoginUser(
-                    email, password);
+                var user = await authService.LoginUser(email, password);
 
                 if (user == null)
                 {
-                    MessageText.Text =
-                        "Invalid email or password.";
+                    MessageText.Text = "Invalid email or password.";
                     return;
                 }
 
-                DashboardWindow dashboard =
-                    new DashboardWindow(user);
+                DashboardWindow dashboard = new DashboardWindow(user);
 
                 dashboard.Show();
-
                 this.Close();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                MessageText.Text =
-                    "Unable to connect to the database.";
+                MessageBox.Show(
+                    ex.ToString(),
+                    "Login Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
             }
         }
 

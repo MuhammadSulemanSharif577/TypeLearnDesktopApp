@@ -1,7 +1,6 @@
 ﻿
 using Microsoft.EntityFrameworkCore;
 using System;
-using System.Linq;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
 using TypeLearnDesktopApp.Data;
@@ -11,7 +10,6 @@ namespace TypeLearnDesktopApp.Services
 {
     public class AuthService
     {
-        // REGISTER USER
         public async Task<bool> RegisterUser(
             string name,
             string email,
@@ -27,24 +25,21 @@ namespace TypeLearnDesktopApp.Services
             if (exists)
                 return false;
 
-            string hash = HashPassword(password);
-
             User user = new User
             {
                 FullName = name.Trim(),
                 Email = email,
-                PasswordHash = hash,
-                CreatedAt = DateTime.UtcNow
+                PasswordHash = HashPassword(password),
+                CreatedAt = DateTime.UtcNow,
+                SessionTimeoutMinutes = 15
             };
 
             db.Users.Add(user);
-
             await db.SaveChangesAsync();
 
             return true;
         }
 
-        // LOGIN USER
         public async Task<User> LoginUser(
             string email,
             string password)
@@ -53,7 +48,7 @@ namespace TypeLearnDesktopApp.Services
 
             email = email.Trim().ToLowerInvariant();
 
-            User user = await db.Users.FirstOrDefaultAsync(
+            User? user = await db.Users.FirstOrDefaultAsync(
                 u => u.Email == email);
 
             if (user == null)
@@ -65,7 +60,58 @@ namespace TypeLearnDesktopApp.Services
             return valid ? user : null;
         }
 
-        // PASSWORD HASHING
+        // CHANGE PASSWORD
+        public async Task<bool> ChangePasswordAsync(
+            int userId,
+            string currentPassword,
+            string newPassword)
+        {
+            using var db = new AppDbContext();
+
+            User? user = await db.Users.FindAsync(userId);
+
+            if (user == null)
+                return false;
+
+            if (!VerifyPassword(
+                currentPassword, user.PasswordHash))
+                return false;
+
+            user.PasswordHash = HashPassword(newPassword);
+
+            await db.SaveChangesAsync();
+
+            return true;
+        }
+
+        // SAVE SESSION TIMEOUT
+        public async Task<bool> UpdateSessionTimeoutAsync(
+            int userId,
+            int timeoutMinutes)
+        {
+            if (timeoutMinutes != 5 &&
+                timeoutMinutes != 10 &&
+                timeoutMinutes != 15 &&
+                timeoutMinutes != 30 &&
+                timeoutMinutes != 60)
+            {
+                return false;
+            }
+
+            using var db = new AppDbContext();
+
+            User? user = await db.Users.FindAsync(userId);
+
+            if (user == null)
+                return false;
+
+            user.SessionTimeoutMinutes = timeoutMinutes;
+
+            await db.SaveChangesAsync();
+
+            return true;
+        }
+
         private string HashPassword(string password)
         {
             byte[] salt = RandomNumberGenerator.GetBytes(16);
@@ -81,9 +127,9 @@ namespace TypeLearnDesktopApp.Services
                    $"{Convert.ToBase64String(hash)}";
         }
 
-        // PASSWORD VERIFICATION
         private bool VerifyPassword(
-            string password, string storedHash)
+            string password,
+            string storedHash)
         {
             try
             {
