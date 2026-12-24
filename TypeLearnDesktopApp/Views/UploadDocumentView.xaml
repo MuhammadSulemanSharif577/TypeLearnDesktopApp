@@ -2,13 +2,107 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <UserControl.Resources>
+
+        <!-- Rounded TextBox Style -->
+        <Style x:Key="CurvedTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="#FAF8FF"/>
+            <Setter Property="Foreground" Value="#342B47"/>
+            <Setter Property="BorderBrush" Value="#E5DDF8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="TextBoxBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="12"
+                                Padding="{TemplateBinding Padding}">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          VerticalScrollBarVisibility="Auto"
+                                          HorizontalScrollBarVisibility="Auto"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="TextBoxBorder"
+                                        Property="BorderBrush"
+                                        Value="#8250E8"/>
+                                <Setter TargetName="TextBoxBorder"
+                                        Property="BorderThickness"
+                                        Value="1.5"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Rounded Purple Button -->
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#8250E8"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="20,11"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="10"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#7040D2"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#5B21B6"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Opacity"
+                                        Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Rounded Secondary Button -->
+        <Style x:Key="SecondaryButtonStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="Background" Value="#F0EBFF"/>
+            <Setter Property="Foreground" Value="#7040C8"/>
+        </Style>
+
+    </UserControl.Resources>
+
     <ScrollViewer VerticalScrollBarVisibility="Auto"
                   Background="#FAF9FF">
 
         <StackPanel Margin="35">
 
             <!-- Page Heading -->
-
             <TextBlock Text="Document Workspace"
                        FontSize="14"
                        Foreground="#85819A"/>
@@ -25,9 +119,8 @@
                        Margin="0,0,0,25"/>
 
             <!-- Upload Card -->
-
             <Border Background="White"
-                    CornerRadius="16"
+                    CornerRadius="18"
                     Padding="25"
                     Margin="0,0,0,20">
 
@@ -46,7 +139,7 @@
                     <Border Background="#FAF8FF"
                             BorderBrush="#E5DDF8"
                             BorderThickness="1"
-                            CornerRadius="12"
+                            CornerRadius="14"
                             Padding="18">
 
                         <StackPanel>
@@ -58,7 +151,8 @@
                             <TextBlock Text="{Binding FileName}"
                                        FontSize="15"
                                        Foreground="#342B47"
-                                       Margin="0,10,0,5"/>
+                                       Margin="0,10,0,5"
+                                       TextWrapping="Wrap"/>
 
                             <TextBlock Text="{Binding FileSizeText}"
                                        FontSize="12"
@@ -69,18 +163,12 @@
 
                                 <Button Content="Browse Document"
                                         Command="{Binding BrowseCommand}"
-                                        Background="#8250E8"
-                                        Foreground="White"
-                                        Padding="20,11"
-                                        BorderThickness="0"
+                                        Style="{StaticResource PrimaryButtonStyle}"
                                         Margin="0,0,10,0"/>
 
                                 <Button Content="Clear"
                                         Command="{Binding ClearCommand}"
-                                        Background="#F0EBFF"
-                                        Foreground="#7040C8"
-                                        Padding="20,11"
-                                        BorderThickness="0"/>
+                                        Style="{StaticResource SecondaryButtonStyle}"/>
 
                             </StackPanel>
 
@@ -91,9 +179,8 @@
             </Border>
 
             <!-- Text Extraction Card -->
-
             <Border Background="White"
-                    CornerRadius="16"
+                    CornerRadius="18"
                     Padding="25"
                     Margin="0,0,0,20">
 
@@ -110,12 +197,9 @@
                                Margin="0,6,0,18"/>
 
                     <Button Content="Extract Text"
-        Command="{Binding ExtractCommand}"
-        Background="#8250E8"
-        Foreground="White"
-        Padding="20,11"
-        HorizontalAlignment="Left"
-        BorderThickness="0"/>
+                            Command="{Binding ExtractCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            HorizontalAlignment="Left"/>
 
                     <TextBlock Text="{Binding StatusMessage}"
                                Foreground="#7040C8"
@@ -127,9 +211,8 @@
             </Border>
 
             <!-- Extracted Text Preview -->
-
             <Border Background="White"
-                    CornerRadius="16"
+                    CornerRadius="18"
                     Padding="25">
 
                 <StackPanel>
@@ -142,28 +225,22 @@
                     <TextBlock Text="Review the extracted text before selecting a practice passage."
                                FontSize="13"
                                Foreground="#898195"
-                               Margin="0,6,0,15"/>
+                               Margin="0,6,0,15"
+                               TextWrapping="Wrap"/>
 
                     <TextBox Text="{Binding ExtractedText}"
+                             Style="{StaticResource CurvedTextBoxStyle}"
                              IsReadOnly="True"
                              AcceptsReturn="True"
                              TextWrapping="Wrap"
                              VerticalScrollBarVisibility="Auto"
-                             Height="250"
-                             Padding="15"
-                             FontSize="14"
-                             Background="#FAF8FF"
-                             Foreground="#342B47"
-                             BorderBrush="#E5DDF8"
-                             BorderThickness="1"/>
+                             Height="250"/>
+
                     <Button Content="Continue to Passage Selection"
-        Click="ContinueToPassageSelection_Click"
-        Background="#8250E8"
-        Foreground="White"
-        Padding="20,11"
-        BorderThickness="0"
-        HorizontalAlignment="Right"
-        Margin="0,18,0,0"/>
+                            Click="ContinueToPassageSelection_Click"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            HorizontalAlignment="Right"
+                            Margin="0,18,0,0"/>
 
                 </StackPanel>
             </Border>

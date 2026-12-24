@@ -415,9 +415,9 @@ namespace TypeLearnDesktopApp.ViewModels
         }
 
 
-        // --------------------------------------------------
+     
         // RESTART PRACTICE
-        // --------------------------------------------------
+  
 
         public void RestartPractice()
         {

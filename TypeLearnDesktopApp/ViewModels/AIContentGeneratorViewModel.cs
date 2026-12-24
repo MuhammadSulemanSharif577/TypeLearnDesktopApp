@@ -1,6 +1,7 @@
 ﻿
 using System;
 using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 
 using TypeLearnDesktopApp.Helpers;
@@ -9,17 +10,22 @@ using TypeLearnDesktopApp.Services;
 
 namespace TypeLearnDesktopApp.ViewModels
 {
-    public class AIContentGeneratorViewModel : ViewModelBase
+    public class AIContentGeneratorViewModel : INotifyPropertyChanged
     {
         private readonly OllamaService _ollamaService;
 
         private string _selectedDomain = "Computer Science";
         private string _topic = "";
         private string _selectedDifficulty = "Intermediate";
-        private int _wordCount = 150;
+
+        // Keep the TextBox value as a string while the user types.
+        private string _wordCountText = "150";
+
         private string _generatedPassage = "";
         private string _statusMessage = "";
         private bool _isBusy;
+
+        public event PropertyChangedEventHandler? PropertyChanged;
 
         public AIContentGeneratorViewModel()
         {
@@ -61,8 +67,8 @@ namespace TypeLearnDesktopApp.ViewModels
             get => _topic;
             set
             {
-                if (SetProperty(ref _topic, value))
-                    GenerateCommand.RaiseCanExecuteChanged();
+                SetProperty(ref _topic, value);
+                GenerateCommand.RaiseCanExecuteChanged();
             }
         }
 
@@ -72,10 +78,22 @@ namespace TypeLearnDesktopApp.ViewModels
             set => SetProperty(ref _selectedDifficulty, value);
         }
 
+        // TextBox binds to this string property.
+        public string WordCountText
+        {
+            get => _wordCountText;
+            set => SetProperty(ref _wordCountText, value);
+        }
+
+        // Numeric value used by the AI request.
         public int WordCount
         {
-            get => _wordCount;
-            set => SetProperty(ref _wordCount, value);
+            get
+            {
+                return int.TryParse(WordCountText, out int count)
+                    ? count
+                    : 0;
+            }
         }
 
         public string GeneratedPassage
@@ -95,13 +113,30 @@ namespace TypeLearnDesktopApp.ViewModels
             get => _isBusy;
             set
             {
-                if (SetProperty(ref _isBusy, value))
+                if (_isBusy != value)
+                {
+                    SetProperty(ref _isBusy, value);
                     GenerateCommand.RaiseCanExecuteChanged();
+                }
             }
         }
 
         public RelayCommand GenerateCommand { get; }
 
+        private void SetProperty<T>(
+            ref T field,
+            T value,
+            [CallerMemberName] string? propertyName = null)
+        {
+            if (Equals(field, value))
+                return;
+
+            field = value;
+
+            PropertyChanged?.Invoke(
+                this,
+                new PropertyChangedEventArgs(propertyName));
+        }
 
         private async Task GeneratePassageAsync()
         {
@@ -111,9 +146,13 @@ namespace TypeLearnDesktopApp.ViewModels
                 return;
             }
 
-            if (WordCount < 50 || WordCount > 1000)
+            if (!int.TryParse(WordCountText, out int wordCount) ||
+                wordCount < 50 ||
+                wordCount > 1000)
             {
-                StatusMessage = "Word count must be between 50 and 1000.";
+                StatusMessage =
+                    "Please enter a valid word count between 50 and 1000.";
+
                 return;
             }
 
@@ -129,10 +168,9 @@ namespace TypeLearnDesktopApp.ViewModels
                     Domain = SelectedDomain,
                     Topic = Topic.Trim(),
                     Difficulty = SelectedDifficulty,
-                    WordCount = WordCount
+                    WordCount = wordCount
                 };
 
-                // Receive generated text progressively.
                 var progress = new Progress<string>(partialText =>
                 {
                     GeneratedPassage = partialText;
@@ -153,6 +191,5 @@ namespace TypeLearnDesktopApp.ViewModels
                 IsBusy = false;
             }
         }
-
     }
 }

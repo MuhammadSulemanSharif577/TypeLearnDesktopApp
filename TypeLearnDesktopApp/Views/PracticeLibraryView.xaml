@@ -3,9 +3,278 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Background="#FAF9FF">
 
+    <UserControl.Resources>
+
+        <!-- Category Name Display -->
+        <DataTemplate x:Key="CategoryDisplayTemplate">
+            <TextBlock Text="{Binding CategoryName}"
+                       Foreground="#342B47"
+                       VerticalAlignment="Center"/>
+        </DataTemplate>
+
+        <!-- Rounded TextBox -->
+        <Style x:Key="RoundedTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Background" Value="#FAF8FF"/>
+            <Setter Property="Foreground" Value="#342B47"/>
+            <Setter Property="BorderBrush" Value="#E5DDF8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="TextBoxBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="11">
+
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="2"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="TextBoxBorder"
+                                        Property="BorderBrush"
+                                        Value="#8250E8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+        <!-- Rounded ComboBox Item -->
+        <Style x:Key="RoundedComboBoxItemStyle"
+               TargetType="ComboBoxItem">
+
+            <Setter Property="Padding" Value="12,9"/>
+            <Setter Property="Foreground" Value="#342B47"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+
+                        <Border x:Name="ItemBorder"
+                                Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}">
+
+                            <ContentPresenter
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Center"/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="ItemBorder"
+                                        Property="Background"
+                                        Value="#F0EBFF"/>
+                            </Trigger>
+
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Foreground"
+                                        Value="#7040C8"/>
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+        </Style>
+
+
+        <!-- Rounded ComboBox -->
+        <Style x:Key="RoundedComboBoxStyle"
+               TargetType="ComboBox">
+
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#342B47"/>
+            <Setter Property="Background" Value="#FAF8FF"/>
+            <Setter Property="BorderBrush" Value="#E5DDF8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="ItemContainerStyle"
+                    Value="{StaticResource RoundedComboBoxItemStyle}"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+
+                        <Grid>
+
+                            <Border x:Name="ComboBorder"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="11"/>
+
+                            <Grid Margin="10,0">
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="25"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Selected Item -->
+                                <ContentPresenter
+                                    Grid.Column="0"
+                                    Content="{TemplateBinding SelectionBoxItem}"
+                                    ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                    ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Left"
+                                    RecognizesAccessKey="True"/>
+
+                                <!-- Dropdown Toggle -->
+                                <ToggleButton Grid.Column="1"
+                                              Focusable="False"
+                                              IsChecked="{Binding IsDropDownOpen,
+                                                  RelativeSource={RelativeSource TemplatedParent},
+                                                  Mode=TwoWay}"
+                                              Background="Transparent"
+                                              BorderThickness="0"
+                                              Cursor="Hand">
+
+                                    <TextBlock Text="▼"
+                                               FontSize="9"
+                                               Foreground="#8250E8"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+
+                                </ToggleButton>
+
+                            </Grid>
+
+                            <!-- Dropdown Popup -->
+                            <Popup x:Name="PART_Popup"
+                                   Placement="Bottom"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   PopupAnimation="Fade">
+
+                                <Border Background="White"
+                                        BorderBrush="#E5DDF8"
+                                        BorderThickness="1"
+                                        CornerRadius="10"
+                                        Padding="5"
+                                        MinWidth="{Binding ActualWidth,
+                                            RelativeSource={RelativeSource TemplatedParent}}">
+
+                                    <ScrollViewer MaxHeight="220"
+                                                  CanContentScroll="True">
+
+                                        <ItemsPresenter/>
+
+                                    </ScrollViewer>
+
+                                </Border>
+
+                            </Popup>
+
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="ComboBorder"
+                                        Property="BorderBrush"
+                                        Value="#8250E8"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ComboBorder"
+                                        Property="Opacity"
+                                        Value="0.6"/>
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+        </Style>
+
+
+        <!-- Rounded Purple Button -->
+        <Style x:Key="RoundedPurpleButtonStyle"
+               TargetType="Button">
+
+            <Setter Property="Background" Value="#8250E8"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="18,10"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="12"
+                                Padding="{TemplateBinding Padding}">
+
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#7040D2"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#5B21B6"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Opacity"
+                                        Value="0.55"/>
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+        </Style>
+
+    </UserControl.Resources>
+
+
     <ScrollViewer VerticalScrollBarVisibility="Auto">
+
         <StackPanel Margin="30">
 
+            <!-- Header -->
             <TextBlock Text="Practice Library"
                        FontSize="28"
                        FontWeight="Bold"
@@ -16,57 +285,75 @@
                        Foreground="#777184"
                        Margin="0,5,0,25"/>
 
+
             <!-- Filters -->
-            <Grid Margin="0,0,0,20">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="2*"/>
-                    <ColumnDefinition Width="1*"/>
-                    <ColumnDefinition Width="2*"/>
-                </Grid.ColumnDefinitions>
+            <Border Background="White"
+                    CornerRadius="17"
+                    Padding="18"
+                    Margin="0,0,0,20"
+                    BorderBrush="#EEE9F8"
+                    BorderThickness="1">
 
-                <ComboBox Grid.Column="0"
-                          ItemsSource="{Binding Categories}"
-                          SelectedItem="{Binding SelectedCategory}"
-                          DisplayMemberPath="CategoryName"
-                          SelectedValuePath="CategoryId"
-                          Height="40"
-                          Margin="0,0,10,0"
-                          Padding="8"/>
+                <Grid>
 
-                <ComboBox Grid.Column="1"
-                          ItemsSource="{Binding DifficultyLevels}"
-                          SelectedItem="{Binding SelectedDifficulty}"
-                          Height="40"
-                          Margin="0,0,10,0"
-                          Padding="8"/>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
 
-                <TextBox Grid.Column="2"
-                         Text="{Binding SearchText,
-                             UpdateSourceTrigger=PropertyChanged}"
-                         Height="40"
-                         Padding="10"
-                         VerticalContentAlignment="Center"
-                         ToolTip="Search passages by title"/>
-            </Grid>
+                    <!-- Category -->
+                    <ComboBox Grid.Column="0"
+                              ItemsSource="{Binding Categories}"
+                              SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
+                              ItemTemplate="{StaticResource CategoryDisplayTemplate}"
+                              SelectedValuePath="CategoryId"
+                              TextSearch.TextPath="CategoryName"
+                              Style="{StaticResource RoundedComboBoxStyle}"
+                              Margin="0,0,10,0"/>
 
-            <!-- Passage list -->
+                    <!-- Difficulty -->
+                    <ComboBox Grid.Column="1"
+                              ItemsSource="{Binding DifficultyLevels}"
+                              SelectedItem="{Binding SelectedDifficulty}"
+                              Style="{StaticResource RoundedComboBoxStyle}"
+                              Margin="0,0,10,0"/>
+
+                    <!-- Search -->
+                    <TextBox Grid.Column="2"
+                             Text="{Binding SearchText,
+                                 UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource RoundedTextBoxStyle}"
+                             ToolTip="Search passages by title"/>
+
+                </Grid>
+
+            </Border>
+
+
+            <!-- Passages -->
             <ItemsControl ItemsSource="{Binding Passages}">
+
                 <ItemsControl.ItemTemplate>
+
                     <DataTemplate>
+
                         <Border Background="White"
-                                CornerRadius="12"
+                                CornerRadius="17"
                                 Padding="20"
                                 Margin="0,0,0,15"
                                 BorderBrush="#E9E3F5"
                                 BorderThickness="1">
 
                             <Grid>
+
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
 
-                                <StackPanel>
+                                <StackPanel VerticalAlignment="Center">
+
                                     <TextBlock Text="{Binding Title}"
                                                FontSize="17"
                                                FontWeight="SemiBold"
@@ -80,34 +367,43 @@
                                     <TextBlock FontSize="12"
                                                Foreground="#777184"
                                                Margin="0,6,0,0">
+
                                         <Run Text="{Binding DifficultyLevel}"/>
                                         <Run Text="  |  "/>
                                         <Run Text="{Binding WordCount}"/>
                                         <Run Text=" words"/>
+
                                     </TextBlock>
+
                                 </StackPanel>
 
                                 <Button Grid.Column="1"
                                         Content="Start Practice"
-                                        Padding="18,10"
-                                        Background="#8250E8"
-                                        Foreground="White"
-                                        BorderThickness="0"
-                                        FontWeight="SemiBold"
-                                        Cursor="Hand"
+                                        Style="{StaticResource RoundedPurpleButtonStyle}"
                                         Click="StartPractice_Click"
-                                        Tag="{Binding}"/>
+                                        Tag="{Binding}"
+                                        VerticalAlignment="Center"/>
+
                             </Grid>
+
                         </Border>
+
                     </DataTemplate>
+
                 </ItemsControl.ItemTemplate>
+
             </ItemsControl>
 
+
+            <!-- Status -->
             <TextBlock Text="{Binding StatusMessage}"
                        Foreground="#777184"
                        FontSize="13"
-                       Margin="0,10,0,10"/>
+                       Margin="0,10,0,10"
+                       TextWrapping="Wrap"/>
 
         </StackPanel>
+
     </ScrollViewer>
+
 </UserControl>
